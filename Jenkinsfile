@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         REGISTRY = "localhost:5000"
-        IMAGE_NAME = "abh-app"
+        IMAGE_NAME = "ABCXYZ"
     }
 
     stages {
@@ -21,21 +21,21 @@ pipeline {
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
+                bat "docker build -t ${Local-REGISTRY}/${ABCXYZ}:${1} -t ${Local-REGISTRY}/${ABCXYZ}:latest ."
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
+                bat "docker push ${Local-REGISTRY}/${ABCXYZ}:${1}"
+                bat "docker push ${Loca-REGISTRY}/${ABCXYZ}:latest"
             }
         }
     }
 
     post {
         success {
-            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
+            echo "Pipeline succeeded! Image ${Local-REGISTRY}/${ABCXYZ}:${1} is available locally and in the registry."
         }
     }
 }
