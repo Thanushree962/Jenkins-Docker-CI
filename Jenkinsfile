@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         REGISTRY = "localhost:5000"
-        IMAGE_NAME = "Thanu-a"
+        IMAGE_NAME = "sup-a"
     }
 
     stages {
@@ -14,14 +14,14 @@ pipeline {
         }
 
         stage('2. Application Build & Test') {
-            steps {
-                bat 'C:\Users\STUDENT\AppData\Local\Programs\Python\Python313\python.exe app.py'
+              steps {
+                bat 'C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe app.py'
             }
         }
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${1} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
+                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
             }
         }
 
