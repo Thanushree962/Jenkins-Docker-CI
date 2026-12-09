@@ -15,7 +15,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
               steps {
-                bat 'gh repo clone Thanushree962/Jenkins-Docker-CI'
+                bat 'https://github.com/Thanushree962/Jenkins-Docker-CI.git'
             }
         }
 
