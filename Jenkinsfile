@@ -15,7 +15,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
               steps {
-                bat 'https://github.com/Thanushree962/Jenkins-Docker-CI.git'
+                bat 'C:\\Users\\HP\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe app.py'
             }
         }
 
